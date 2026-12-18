@@ -1,0 +1,17 @@
+node_modules/
+dist/
+*.tgz
+.env
+.env.*
+*.pem
+*.key
+*.zip
+.DS_Store
+elyx-token-sync.json
+mapping.json
+tokens/
+tokens.json
+*.tokens.json
+snapshot/
+design-system/
+elyx_deps/

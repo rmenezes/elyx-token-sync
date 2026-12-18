@@ -1,0 +1,433 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Elyx Token Sync</title>
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <svg hidden aria-hidden="true" style="display: none">
+      <symbol id="iSearch" viewBox="0 0 24 24">
+        <path d="m21 21-4.34-4.34" />
+        <circle cx="11" cy="11" r="8" />
+      </symbol>
+      <symbol id="iChevronDown" viewBox="0 0 24 24">
+        <path d="m6 9 6 6 6-6" />
+      </symbol>
+      <symbol id="iChevronRight" viewBox="0 0 24 24">
+        <path d="m9 18 6-6-6-6" />
+      </symbol>
+      <symbol id="iChevronLeft" viewBox="0 0 24 24">
+        <path d="m15 18-6-6 6-6" />
+      </symbol>
+      <symbol id="iHardDrive" viewBox="0 0 24 24">
+        <path d="M10 16h.01" />
+        <path
+          d="M2.212 11.577a2 2 0 0 0-.212.896V18a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-5.527a2 2 0 0 0-.212-.896L18.55 5.11A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"
+        />
+        <path d="M21.946 12.013H2.054" />
+        <path d="M6 16h.01" />
+      </symbol>
+      <symbol id="iPanelLeft" viewBox="0 0 24 24">
+        <rect width="18" height="18" x="3" y="3" rx="2" />
+        <path d="M9 3v18" />
+      </symbol>
+      <symbol id="iX" viewBox="0 0 24 24">
+        <path d="M18 6 6 18" />
+        <path d="m6 6 12 12" />
+      </symbol>
+      <symbol id="iRefreshCw" viewBox="0 0 24 24">
+        <path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8" />
+        <path d="M21 3v5h-5" />
+        <path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16" />
+        <path d="M8 16H3v5" />
+      </symbol>
+      <symbol id="iSlidersHorizontal" viewBox="0 0 24 24">
+        <path d="M10 5H3" />
+        <path d="M12 19H3" />
+        <path d="M14 3v4" />
+        <path d="M16 17v4" />
+        <path d="M21 12h-9" />
+        <path d="M21 19h-5" />
+        <path d="M21 5h-7" />
+        <path d="M8 10v4" />
+        <path d="M8 12H3" />
+      </symbol>
+      <symbol id="iDownload" viewBox="0 0 24 24">
+        <path d="M12 15V3" />
+        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+        <path d="m7 10 5 5 5-5" />
+      </symbol>
+      <symbol id="iWandSparkles" viewBox="0 0 24 24">
+        <path
+          d="m21.64 3.64-1.28-1.28a1.21 1.21 0 0 0-1.72 0L2.36 18.64a1.21 1.21 0 0 0 0 1.72l1.28 1.28a1.2 1.2 0 0 0 1.72 0L21.64 5.36a1.2 1.2 0 0 0 0-1.72"
+        />
+        <path d="m14 7 3 3" />
+        <path d="M5 6v4" />
+        <path d="M19 14v4" />
+        <path d="M10 2v2" />
+        <path d="M7 8H3" />
+        <path d="M21 16h-4" />
+        <path d="M11 3H9" />
+      </symbol>
+      <symbol id="iListFilter" viewBox="0 0 24 24">
+        <path d="M2 5h20" />
+        <path d="M6 12h12" />
+        <path d="M9 19h6" />
+      </symbol>
+      <symbol id="iGitCompare" viewBox="0 0 24 24">
+        <circle cx="18" cy="18" r="3" />
+        <circle cx="6" cy="6" r="3" />
+        <path d="M13 6h3a2 2 0 0 1 2 2v7" />
+        <path d="M11 18H8a2 2 0 0 1-2-2V9" />
+      </symbol>
+      <symbol id="iCopy" viewBox="0 0 24 24">
+        <rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
+        <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />
+      </symbol>
+      <symbol id="iCheck" viewBox="0 0 24 24">
+        <path d="M20 6 9 17l-5-5" />
+      </symbol>
+      <symbol id="iSun" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="4" />
+        <path d="M12 2v2" />
+        <path d="M12 20v2" />
+        <path d="m4.93 4.93 1.41 1.41" />
+        <path d="m17.66 17.66 1.41 1.41" />
+        <path d="M2 12h2" />
+        <path d="M20 12h2" />
+        <path d="m6.34 17.66-1.41 1.41" />
+        <path d="m19.07 4.93-1.41 1.41" />
+      </symbol>
+      <symbol id="iMoon" viewBox="0 0 24 24">
+        <path
+          d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"
+        />
+      </symbol>
+      <symbol id="iOrbit" viewBox="0 0 24 24">
+        <path d="M20.341 6.484A10 10 0 0 1 10.266 21.85" />
+        <path d="M3.659 17.516A10 10 0 0 1 13.74 2.152" />
+        <circle cx="12" cy="12" r="3" />
+        <circle cx="19" cy="5" r="2" />
+        <circle cx="5" cy="19" r="2" />
+      </symbol>
+      <symbol id="iBox" viewBox="0 0 24 24">
+        <path
+          d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"
+        />
+        <path d="m3.3 7 8.7 5 8.7-5" />
+        <path d="M12 22V12" />
+      </symbol>
+      <symbol id="iLayoutGrid" viewBox="0 0 24 24">
+        <rect width="7" height="7" x="3" y="3" rx="1" />
+        <rect width="7" height="7" x="14" y="3" rx="1" />
+        <rect width="7" height="7" x="14" y="14" rx="1" />
+        <rect width="7" height="7" x="3" y="14" rx="1" />
+      </symbol>
+      <symbol id="iLayers" viewBox="0 0 24 24">
+        <path
+          d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"
+        />
+        <path
+          d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"
+        />
+        <path
+          d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"
+        />
+      </symbol>
+      <symbol id="iComponent" viewBox="0 0 24 24">
+        <path
+          d="M15.536 11.293a1 1 0 0 0 0 1.414l2.376 2.377a1 1 0 0 0 1.414 0l2.377-2.377a1 1 0 0 0 0-1.414l-2.377-2.377a1 1 0 0 0-1.414 0z"
+        />
+        <path
+          d="M2.297 11.293a1 1 0 0 0 0 1.414l2.377 2.377a1 1 0 0 0 1.414 0l2.377-2.377a1 1 0 0 0 0-1.414L6.088 8.916a1 1 0 0 0-1.414 0z"
+        />
+        <path
+          d="M8.916 17.912a1 1 0 0 0 0 1.415l2.377 2.376a1 1 0 0 0 1.414 0l2.377-2.376a1 1 0 0 0 0-1.415l-2.377-2.376a1 1 0 0 0-1.414 0z"
+        />
+        <path
+          d="M8.916 4.674a1 1 0 0 0 0 1.414l2.377 2.376a1 1 0 0 0 1.414 0l2.377-2.376a1 1 0 0 0 0-1.414l-2.377-2.377a1 1 0 0 0-1.414 0z"
+        />
+      </symbol>
+      <symbol id="iDiamond" viewBox="0 0 24 24">
+        <path
+          d="M2.7 10.3a2.41 2.41 0 0 0 0 3.41l7.59 7.59a2.41 2.41 0 0 0 3.41 0l7.59-7.59a2.41 2.41 0 0 0 0-3.41L13.7 2.71a2.41 2.41 0 0 0-3.41 0Z"
+        />
+      </symbol>
+      <symbol id="iPalette" viewBox="0 0 24 24">
+        <path
+          d="M12 22a1 1 0 0 1 0-20 10 9 0 0 1 10 9 5 5 0 0 1-5 5h-2.25a1.75 1.75 0 0 0-1.4 2.8l.3.4a1.75 1.75 0 0 1-1.4 2.8z"
+        />
+        <circle cx="13.5" cy="6.5" r=".5" fill="currentColor" />
+        <circle cx="17.5" cy="10.5" r=".5" fill="currentColor" />
+        <circle cx="6.5" cy="12.5" r=".5" fill="currentColor" />
+        <circle cx="8.5" cy="7.5" r=".5" fill="currentColor" />
+      </symbol>
+      <symbol id="iType" viewBox="0 0 24 24">
+        <path d="M12 4v16" />
+        <path d="M4 7V5a1 1 0 0 1 1-1h14a1 1 0 0 1 1 1v2" />
+        <path d="M9 20h6" />
+      </symbol>
+      <symbol id="iHash" viewBox="0 0 24 24">
+        <line x1="4" x2="20" y1="9" y2="9" />
+        <line x1="4" x2="20" y1="15" y2="15" />
+        <line x1="10" x2="8" y1="3" y2="21" />
+        <line x1="16" x2="14" y1="3" y2="21" />
+      </symbol>
+      <symbol id="iTimer" viewBox="0 0 24 24">
+        <line x1="10" x2="14" y1="2" y2="2" />
+        <line x1="12" x2="15" y1="14" y2="11" />
+        <circle cx="12" cy="14" r="8" />
+      </symbol>
+      <symbol id="iRuler" viewBox="0 0 24 24">
+        <path
+          d="M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.41 2.41 0 0 1 0-3.4l2.6-2.6a2.41 2.41 0 0 1 3.4 0Z"
+        />
+        <path d="m14.5 12.5 2-2" />
+        <path d="m11.5 9.5 2-2" />
+        <path d="m8.5 6.5 2-2" />
+        <path d="m17.5 15.5 2-2" />
+      </symbol>
+      <symbol id="iBraces" viewBox="0 0 24 24">
+        <path
+          d="M8 3H7a2 2 0 0 0-2 2v5a2 2 0 0 1-2 2 2 2 0 0 1 2 2v5c0 1.1.9 2 2 2h1"
+        />
+        <path
+          d="M16 21h1a2 2 0 0 0 2-2v-5c0-1.1.9-2 2-2a2 2 0 0 1-2-2V5a2 2 0 0 0-2-2h-1"
+        />
+      </symbol>
+      <symbol id="iLink2" viewBox="0 0 24 24">
+        <path d="M9 17H7A5 5 0 0 1 7 7h2" />
+        <path d="M15 7h2a5 5 0 1 1 0 10h-2" />
+        <line x1="8" x2="16" y1="12" y2="12" />
+      </symbol>
+      <symbol id="iFolderClosed" viewBox="0 0 24 24">
+        <path
+          d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"
+        />
+        <path d="M2 10h20" />
+      </symbol>
+      <symbol id="iArrowDown" viewBox="0 0 24 24">
+        <path d="M12 5v14" />
+        <path d="m19 12-7 7-7-7" />
+      </symbol>
+      <symbol id="iBetweenHorizontalEnd" viewBox="0 0 24 24">
+        <rect width="13" height="7" x="3" y="3" rx="1" />
+        <path d="m22 15-3-3 3-3" />
+        <rect width="13" height="7" x="3" y="14" rx="1" />
+      </symbol>
+      <symbol id="iBlend" viewBox="0 0 24 24">
+        <circle cx="15" cy="9" r="7" />
+        <circle cx="9" cy="15" r="7" />
+      </symbol>
+      <symbol id="iCircleSlash" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="10" />
+        <line x1="9" x2="15" y1="15" y2="9" />
+      </symbol>
+    </svg>
+    <header>
+      <svg width="30" height="32" viewBox="0 0 30 32" aria-hidden="true">
+        <path fill="#4821A8" d="M1 22 15 14 29 22 15 30Z" />
+        <path fill="#A98AFF" d="M1 16 15 8 29 16 15 24Z" />
+        <path fill="#7450EE" d="M1 10 15 2 29 10 15 18Z" />
+        <path fill="#D7CBFF" d="M15 2 29 10 15 10Z" />
+      </svg>
+      <strong>Elyx Token Sync</strong>
+      <div class="project">
+        <i data-icon="ChevronRight"></i><span id="project"></span>
+      </div>
+      <span class="grow"></span>
+      <button
+        class="plain"
+        id="refresh"
+        aria-label="Refresh tokens"
+        title="Refresh tokens"
+      >
+        <i data-icon="RefreshCw"></i>
+      </button>
+      <button id="settings" aria-label="Naming rules" title="Naming rules">
+        <i data-icon="SlidersHorizontal"></i><span>Naming rules</span>
+      </button>
+      <button class="primary" id="export" disabled>
+        <i data-icon="Download"></i>Export<span> to Elyx</span>
+      </button>
+    </header>
+    <div id="notice" role="status"></div>
+    <main>
+      <button id="shade" aria-label="Close panel" hidden></button>
+      <nav id="library">
+        <div class="panelHead">
+          <h3>Library</h3>
+          <button class="plain dismiss" aria-label="Close library">
+            <i data-icon="X"></i>
+          </button>
+        </div>
+        <div class="input">
+          <i data-icon="Search"></i
+          ><input
+            type="search"
+            id="findGroup"
+            aria-label="Find group"
+            placeholder="Find group"
+          />
+        </div>
+        <div id="tree"></div>
+        <div id="local">
+          <i data-icon="HardDrive"></i>Local workspace<span></span>
+        </div>
+      </nav>
+      <section>
+        <div class="title">
+          <button
+            class="plain"
+            id="browse"
+            title="Browse library"
+            aria-label="Browse library"
+          >
+            <i data-icon="PanelLeft"></i>
+          </button>
+          <h1 id="title">All tokens</h1>
+          <span id="count"></span>
+          <span class="grow"></span>
+          <button
+            id="separator"
+            title="Switch Studio paths between dots and slashes"
+            aria-label="Show slash paths"
+            aria-pressed="false"
+          >
+            a.b
+          </button>
+          <div class="select preset">
+            <i data-icon="WandSparkles"></i
+            ><select id="preset" aria-label="Naming preset">
+              <option value="project">Project settings</option>
+              <option value="source">Source names</option>
+              <option value="auto">Automatic</option>
+              <option value="component">Component first</option>
+              <option value="semantic">Semantic first</option>
+              <option value="category">Category first</option>
+              <option value="hierarchy">Preserve hierarchy</option>
+              <option value="custom">Custom rules</option></select
+            ><i data-icon="ChevronDown"></i>
+          </div>
+        </div>
+        <details hidden id="snapshot">
+          <summary>
+            <i data-icon="Layers"></i><strong>Tokens Studio</strong
+            ><span id="snapshotSummary"></span><i data-icon="ChevronDown"></i>
+          </summary>
+          <p id="origin"></p>
+          <p>
+            Refresh reads local files. To update, download all modes from
+            Exports → DTCG JSON in Studio, replace the snapshot and refresh.
+            Replace tokens.zip too if you use set names.
+          </p>
+        </details>
+        <button hidden id="diff"></button>
+        <div class="tools">
+          <div class="input">
+            <i data-icon="Search"></i
+            ><input
+              type="search"
+              id="search"
+              placeholder="Search tokens or source paths"
+              aria-label="Search tokens"
+            /><kbd>/</kbd>
+          </div>
+          <div class="select">
+            <i data-icon="ListFilter"></i
+            ><select id="type" aria-label="Token type">
+              <option value="">All types</option></select
+            ><i data-icon="ChevronDown"></i>
+          </div>
+          <label class="changes"
+            ><input type="checkbox" id="changed" /><i data-icon="GitCompare"></i
+            >Changes <span id="delta"></span
+          ></label>
+        </div>
+        <div class="scroll">
+          <div id="columns" class="row"></div>
+          <div id="rows"></div>
+        </div>
+        <footer>
+          <span id="range"></span><span class="grow"></span>
+          <button id="prev" aria-label="Previous page">
+            <i data-icon="ChevronLeft"></i>
+          </button>
+          <span id="pages"></span
+          ><button id="next" aria-label="Next page">
+            <i data-icon="ChevronRight"></i>
+          </button>
+        </footer>
+      </section>
+      <aside id="inspector">
+        <div class="panelHead">
+          <h3>Inspector</h3>
+          <button class="plain dismiss" aria-label="Close inspector">
+            <i data-icon="X"></i>
+          </button>
+        </div>
+        <div id="details"></div>
+      </aside>
+    </main>
+    <dialog id="rules">
+      <form method="dialog"><button class="close">Close</button></form>
+      <h2>Naming rules</h2>
+      <p>
+        First match wins. Use * for one segment and ** for the remaining path.
+        Refer to captures with {1}, {2} and the source type with {type}.
+      </p>
+      <div class="tabs ruleTabs">
+        <button id="formView">Rules</button><button id="jsonView">JSON</button>
+      </div>
+      <div id="visual">
+        <div class="ruleControls">
+          Case
+          <select id="casing" aria-label="Naming case">
+            <option value="source">Source spelling</option>
+            <option value="camel">camelCase</option>
+            <option value="kebab">kebab-case</option></select
+          ><span class="grow"></span><button id="addRule">+ Add rule</button>
+        </div>
+        <div class="rule labels">
+          <span>#</span><span>Source pattern</span><span>Type</span
+          ><span>Elyx group</span><span>Member</span>
+        </div>
+        <div id="ruleList"></div>
+      </div>
+      <textarea
+        hidden
+        id="editor"
+        spellcheck="false"
+        aria-label="Naming JSON"
+      ></textarea>
+      <p id="issue" role="alert"></p>
+      <div class="actions">
+        <button id="download">
+          <i data-icon="Download"></i>Download configuration</button
+        ><button class="primary" id="apply">Apply to preview</button>
+      </div>
+    </dialog>
+    <dialog id="changes">
+      <form method="dialog"><button class="close">Close</button></form>
+      <h2>Since opening</h2>
+      <p>
+        Renames remove one name and add another. Review removed names before
+        updating consumers.
+      </p>
+      <code id="comparison"></code>
+    </dialog>
+    <dialog id="confirm">
+      <h2>Export library?</h2>
+      <p id="summary"></p>
+      <p>
+        Replaces generated token files after Elyx validation. Download the
+        configuration separately to reuse these rules.
+      </p>
+      <button id="cancel">Cancel</button>
+      <button class="primary" id="write">Validate and export</button>
+    </dialog>
+  </body>
+</html>
